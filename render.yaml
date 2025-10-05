@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: my-proto-api
+    rootDir: api
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+
+  - type: static
+    name: my-proto-client
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: VITE_API_URL
+        value: https://example.com
